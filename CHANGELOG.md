@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-02
+
+### [feature] Add AudiTrace and Visit Budget, refresh the homepage
+- What: Publish the AudiTrace hackathon article and Visit Budget project, with preview images and a homepage Latest section.
+- Why: Show recent engineering work while preserving the existing site design and thumbnail sizes.
+- How: MDX supplies the new content and image metadata. `index.tsx` lists the two newest summarized entries and uses fixed TypeScript, React, Python and Claude icons. `Layout.tsx` centers the footer; `ArticleTemplate.tsx` renders subtle photo credits.
+- UX: Readers can discover the new work from the homepage, read the hackathon result and follow its GitHub/LinkedIn links, or find Visit Budget on the Chrome Web Store.
+- Practices:
+  - `blogposts/almedia-hackathon/index.mdx` links its sources and records the stock-photo credit.
+  - `PostList.tsx` retains the original shared 120px image cap with no project-specific sizing.
+- Plan: docs/plans/live-site-improvements/
+
 ## 2026-10-04
 
 ### [feature] Preserve the live design and add optional analytics

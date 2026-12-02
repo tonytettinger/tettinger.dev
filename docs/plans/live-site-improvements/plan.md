@@ -1,6 +1,6 @@
 # Plan: Improve the live site incrementally
 PRD: docs/PRD.md; current scope amended by the user's 2026-10-04 request
-Status: in progress
+Status: complete · 2026-12-02 — reviewed changes authorized for production
 Repo: git@github.com:tonytettinger/tettinger.dev.git
 Branch: codex/live-baseline-improvements
 Delivery: user authorized production deployment on 2026-10-04; push the restored baseline and SEO/privacy changes to the existing Netlify production branch after verification.
@@ -38,23 +38,37 @@ Checkpoint: yes — privacy page is reachable from all pages and optional analyt
 - Commit: `feat(privacy): document and control website data processing`
 - Rollback: revert the phase commit.
 
-## Phase 4 — Publish substantive experience articles
-Status: todo — awaiting LinkedIn link and author notes
-Checkpoint: yes — both factual articles can be read through Articles; the basic movie-app entry is removed or substantively rewritten.
-- Does: Add a winning-hackathon retrospective with its LinkedIn link and a Visit Budget development/release retrospective linked to the Chrome Web Store. Prefer removing the movie entry unless there is a specific engineering lesson worth preserving.
+## Phase 4 — Add hackathon and Visit Budget content
+Status: done · 2026-12-02 — author reviewed content and authorized production deployment
+Checkpoint: yes — AudiTrace can be read through Articles and Visit Budget through Projects, reviewed locally before publication.
+- Does: Add an AudiTrace hackathon article grounded in its repository and a Visit Budget project grounded in its Chrome Web Store listing. Personal role, team credits and release anecdotes remain optional author input. Preserve the existing movie entry; removing it is outside this request.
 - Stories: readers can evaluate recent, specific engineering experience.
-- Files: blogposts/**; article metadata/query adjustments only if needed; this plan.
+- Files: blogposts/almedia-hackathon/index.mdx, blogposts/visit-budget/index.mdx; this plan. No template or query changes are needed.
 - Test: production build, generated article content and metadata checks, live article navigation and outbound link inspection.
 - Commit: `feat(content): share hackathon and Visit Budget engineering experience`
 - Rollback: revert the phase commit; Git preserves removed movie content.
 
+## Phase 5 — Homepage review adjustments
+Status: done · 2026-12-02 — author reviewed layout and authorized production deployment
+Checkpoint: yes — latest content, confirmed fixed stack icons and centered footer are visible locally.
+- Does: Keep the footer at the bottom, center copyright and group utility links. Add the two newest summarized projects/articles beneath the introduction. Replace floating frontend logos with TypeScript, React, Python and Claude, confirmed by the user.
+- Files: src/pages/index.tsx, src/components/Layout.tsx, src/providers/postProvider.tsx, src/types/index.ts, static/icons/claude.svg, docs/DESIGN.md, this plan.
+- Test: production build, existing checks and browser verification of homepage links, icon labels and footer alignment at desktop/mobile sizes.
+- Commit: `feat(home): surface latest content and refresh stack icons`
+- Verification: production build, TypeScript, source lint, generated-site checks and analytics checks passed. Browser verified both Latest links, four accessible stack labels, centered copyright at desktop and 390px mobile widths, stacked mobile entries and no horizontal overflow. Viewport reset after verification. No push or deployment.
+
 ## Pending information
-- Hackathon LinkedIn URL; event, award and team credit; author's role and lessons.
-- Visit Budget author notes about difficult implementation choices and Chrome Web Store submission/review.
+- Visit Budget banner review: user requested the logo inside the image, on its left side. Edited the banner asset as `visit-budget-banner.png` using the existing product logo and supplied screenshot. Shared project thumbnail sizing remains unchanged; no separate logo component was added.
+- AudiTrace editorial review, 2026-12-02: removed the long dash, reduced rhetorical language and bold emphasis, and removed the repetitive concluding paragraph. Photo attribution now uses the existing MDX credit fields as a subtle linked caption below the image; source/license remain recorded here.
+- Project image correction, 2026-12-02: user clarified that original fixed thumbnail sizing must be preserved. Restored shared `maxH="120px"` in PostList for all projects, including Visit Budget, with no full-width or slug-specific override. Supersedes the earlier full-width interpretation.
+- Product previews updated 2026-12-02: Visit Budget uses the author's 1200×626 PNG of the exhausted-budget screen, rendered full width without the inherited 120px cap. AudiTrace uses an illustrative financial-review photograph by Bia Limova: https://www.pexels.com/photo/financial-analysis-with-calculator-and-documents-33175651/. Pexels License checked 2026-12-02: https://www.pexels.com/license/ permits free website use. Source and license credit included in the article. The author explicitly chose stock imagery instead of an AudiTrace screenshot. Added the supplied LinkedIn post URL; LinkedIn content was not accessible for independent verification.
+- Optional author input: hackathon team credit, individual role and lessons, plus Visit Budget development/release experience. Drafts use sourced project facts without inventing personal anecdotes.
 - Analytics preference: explicit opt-in, confirmed 2026-10-04. Public privacy contact: tettinger.dev@gmail.com.
 - Netlify hosting facts were checked against its privacy and data-protection pages. Google Analytics server-side retention still needs owner verification; the notice distinguishes it from the site’s configured cookie lifetime.
 
 ## Source material
+- AudiTrace repository, read 2026-12-01 at `091bed9f94d4ba1b42ea0b146b16b8bd022c24c2`: https://github.com/tonytettinger/almedia-hackathon. README reports Cortea track winner and second overall at {Tech: Europe} × Almedia Hackathon — The Summer Lock-In. README and MVP document differ on verifier status; the current README describes the verifier as shipped. The article follows the README and avoids undocumented performance claims.
+- Visit Budget listing re-read 2026-12-01; version remains 1.1.0, updated 2026-09-15. Article date is the writing date, not the event or extension release date.
 - Visit Budget store listing, read 2026-10-04: https://chromewebstore.google.com/detail/visit-budget/mdpmalceofmkoefkfmfcggkcjigapjpa
 - Version 1.1.0, updated 2026-09-15. Visit budgets, active-time budgets, permanent blocks, delayed/code-confirmed timed overrides, optional per-site permissions; local data with no analytics or telemetry according to the listing. These are product facts, not a substitute for the author's experience.
 - No Atlas exists on this baseline; no documentation site is being introduced for this change.
@@ -75,3 +89,16 @@ Checkpoint: yes — both factual articles can be read through Articles; the basi
 - Google requires an Arguments object for its command queue. The vendor adapter has one documented lint exception and a regression assertion; rest arrays are incompatible.
 - Published: commit `86e0610ee5be1146a2913c34cef8d485e04bfa0f`, Netlify deploy `6ac27c6f269dfa00070a249a`, 2026-10-04 16:20:16 UTC. Netlify reports ready with no error.
 - Production browser verified initial rejection, persisted choices, acceptance, privacy navigation and withdrawal. Google scripts remain absent before consent and after withdrawal. Screenshot: `/tmp/tettinger-consent-verification/live.png`.
+
+## Verification at the article checkpoint — 2026-12-01
+- Production build passed with the existing macOS watcher permitted outside the filesystem sandbox. The sandboxed attempt failed before content compilation with `Error starting FSEvents stream`; no application changes were needed.
+- TypeScript, scoped source lint, article formatting, generated-site checks and analytics regression checks passed.
+- Additional disposable assertions passed for both new articles: listing links, page titles, canonical URLs, source links, sitemap entries and exactly one h1. An initial assertion omitted the existing SEO title suffix; correcting the assertion required no site change.
+- Browser: clicked each new article from Articles on the built site at http://127.0.0.1:9000/articles/. Asserted the hackathon result and content heading, and the Visit Budget override description and heading. Both rendered in the existing design; screenshots captured in the browser tool output.
+- No mobile-specific verification or extension/AudiTrace runtime testing was performed. These are sourced articles, not claims that either external project was retested.
+- Local drafts are ready for author review; personal role, team credit and development anecdotes can be added when supplied. No publication performed.
+
+## Review adjustment — Visit Budget belongs in Projects
+- User requested Visit Budget as a project on 2026-12-01. Changed its existing MDX category to `projects` and order to `0`, placing it first in Projects. AudiTrace remains an article.
+- Projects renders full project descriptions inline; Visit Budget does not need a separate article route.
+- Verification passed: production rebuild, existing generated-site checks, disposable category/source-link assertions and browser reload confirming Visit Budget first on Projects. Local changes only.

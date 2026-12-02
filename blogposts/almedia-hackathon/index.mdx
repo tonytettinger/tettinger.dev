@@ -1,0 +1,50 @@
+---
+title: 'AudiTrace: winning the Cortea hackathon track'
+date: 'Dec 1, 2026'
+post_id: '12012601'
+category: 'article'
+slug: 'almedia-hackathon'
+order: 1
+summary: 'Cortea track winner and second overall: an AI audit assistant that connects findings to exact source rows and passages.'
+tags: '#Hackathon #AI #SoftwareEngineering'
+hero_image: './financial-audit.jpg'
+hero_image_alt: 'Financial documents being reviewed with a calculator and pen'
+hero_image_credit_text: 'Bia Limova on Pexels'
+hero_image_credit_link: 'https://www.pexels.com/photo/financial-analysis-with-calculator-and-documents-33175651/'
+---
+
+Our project AudiTrace won the Cortea track and placed second overall at The Summer Lock-In, the {Tech: Europe} × Almedia Hackathon.
+
+AudiTrace takes a German accounting dossier and produces findings an auditor can investigate. Each finding points back to the records behind it, so the reviewer can check the evidence.
+
+The [project repository](https://github.com/tonytettinger/almedia-hackathon) contains the implementation and technical documentation.
+
+## From a dossier to something queryable
+
+The input is a ZIP containing a mixture of structured accounting exports and supporting documents. AudiTrace ingests CSV, text, Excel, PDF and Word files into a DuckDB database for each upload.
+
+The import needs to handle German number formats such as `1.234,56` and dates such as `DD.MM.YYYY`. Account identifiers with leading zeros need to stay strings. Converting `020000` into a number would lose information needed for joins and citations.
+
+Tabular records keep their original row numbers. Document text keeps references to pages, paragraphs or table rows. These references connect the findings to the source files.
+
+## A suspicious pattern is a starting point
+
+Deterministic SQL and Python checks identify investigation candidates: a new vendor, a missing goods receipt, a possible cut-off error, or transactions split around an approval threshold.
+
+Those checks do not declare fraud. A pattern can have a legitimate explanation, and the challenge includes decoys. The auditor agent uses read-only SQL and document tools to look for corroboration or counter-evidence, then combines related candidates into findings or rules them out. A separate verifier pass re-checks draft findings.
+
+The reviewer can follow a finding from the initial check through the investigation to the cited evidence.
+
+## Making the result reviewable
+
+The frontend presents ranked findings with citations and a chat scoped to each finding. A reviewer can ask follow-up questions about a specific issue while keeping the relevant evidence in context.
+
+The backend uses Python, FastAPI, DuckDB and Pydantic AI. The frontend uses React, TypeScript, Vite and Tailwind. The repository includes an evaluation harness against the challenge answer key. The runtime agent gets instructions on journal-entry testing, without the answer-key entities or scheme names.
+
+## What is still missing
+
+AudiTrace is a hackathon MVP. The repository still lists work such as an accept/reject workflow, highlighted evidence viewing and a financial-impact rollup as open.
+
+[Explore AudiTrace on GitHub](https://github.com/tonytettinger/almedia-hackathon).
+
+[Read the hackathon post on LinkedIn](https://lnkd.in/p/drBxZJhT).

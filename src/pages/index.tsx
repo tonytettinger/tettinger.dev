@@ -1,22 +1,31 @@
 import * as React from 'react'
 
+import { Link as GatsbyLink } from 'gatsby'
 import { StaticImage } from 'gatsby-plugin-image'
 
-import { Box, Icon, Text, VStack } from '@chakra-ui/react'
+import { Box, Flex, Heading, Icon, Image, Link, SimpleGrid, Text, VStack } from '@chakra-ui/react'
 
-import { DiCss3, DiHtml5, DiJavascript1, DiReact } from 'react-icons/di'
+import { SiPython, SiReact, SiTypescript } from 'react-icons/si'
 
 import Seo from '../components/Seo'
-import Wave from '../components/motion/Wave'
+import { usePosts } from '../providers/postProvider'
 
-const iconsOverImage = [
-    { icon: DiHtml5 },
-    { icon: DiJavascript1 },
-    { icon: DiReact },
-    { icon: DiCss3 },
+const stackIcons = [
+    { icon: SiTypescript, label: 'TypeScript' },
+    { icon: SiReact, label: 'React' },
+    { icon: SiPython, label: 'Python' },
 ]
 
 const IndexPage = () => {
+    const latestPosts = usePosts()
+        .filter(
+            (post) =>
+                ['article', 'projects'].includes(post.frontmatter.category) &&
+                post.frontmatter.summary
+        )
+        .sort((a, b) => Date.parse(b.frontmatter.date) - Date.parse(a.frontmatter.date))
+        .slice(0, 2)
+
     return (
         <>
             <Seo />
@@ -34,26 +43,38 @@ const IndexPage = () => {
                         filter: 'contrast(1.05) saturate(0.95) brightness(0.98)',
                     }}
                 />
-                <Box
-                    style={{
-                        position: 'absolute',
-                        right: '8%',
-                        top: '40%',
-                        backgroundColor: 'transparent',
-                        display: 'flex',
-                    }}
+                <Flex
+                    as="ul"
+                    aria-label="Current stack"
+                    listStyleType="none"
+                    position="absolute"
+                    right="8%"
+                    top="40%"
+                    gap={{ base: 2, md: 4 }}
+                    p={0}
+                    m={0}
+                    color="gray.900"
                 >
-                    {iconsOverImage.map(({ icon: IconComponent }, index) => (
-                        <Wave key={index} delay={0.3 * index}>
+                    {stackIcons.map(({ icon: IconComponent, label }) => (
+                        <Box as="li" key={label} title={label}>
                             <Icon
                                 as={IconComponent}
+                                role="img"
+                                aria-label={label}
                                 w={{ base: 10, md: 14 }}
                                 h={{ base: 10, md: 14 }}
-                                color="gray.900"
                             />
-                        </Wave>
+                        </Box>
                     ))}
-                </Box>
+                    <Box as="li" title="Claude">
+                        <Image
+                            src="/icons/claude.svg"
+                            alt="Claude"
+                            w={{ base: 10, md: 14 }}
+                            h={{ base: 10, md: 14 }}
+                        />
+                    </Box>
+                </Flex>
             </Box>
             <VStack spacing={4} my={6} align="start" maxW="720px">
                 <Text as="h1" fontSize="2xl" fontWeight="bold">
@@ -70,6 +91,35 @@ const IndexPage = () => {
                     systems, and long-term value.
                 </Text>
             </VStack>
+            {latestPosts.length > 0 && (
+                <Box as="section" aria-labelledby="latest-heading" my={8}>
+                    <Heading as="h2" id="latest-heading" fontSize="xl" mb={4}>
+                        Latest
+                    </Heading>
+                    <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+                        {latestPosts.map(({ id, frontmatter }) => (
+                            <Box key={id}>
+                                <Text fontSize="sm" mb={2}>
+                                    {frontmatter.category === 'article' ? 'Article' : 'Project'}
+                                </Text>
+                                <Heading as="h3" fontSize="lg" mb={2}>
+                                    <Link
+                                        as={GatsbyLink}
+                                        to={
+                                            frontmatter.category === 'article'
+                                                ? `/articles/${frontmatter.slug}/`
+                                                : '/projects/'
+                                        }
+                                    >
+                                        {frontmatter.title}
+                                    </Link>
+                                </Heading>
+                                <Text>{frontmatter.summary}</Text>
+                            </Box>
+                        ))}
+                    </SimpleGrid>
+                </Box>
+            )}
         </>
     )
 }

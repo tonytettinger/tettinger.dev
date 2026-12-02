@@ -4,6 +4,7 @@ export interface Node {
     id: string
     frontmatter: {
         title: string
+        date: string
         hero_image_alt: string
         hero_image_credit_link: string
         hero_image_credit_text: string

@@ -1,0 +1,46 @@
+---
+title: 'Visit Budget: making website checking deliberate'
+date: 'Dec 1, 2026'
+post_id: '12012602'
+category: 'projects'
+slug: 'visit-budget'
+order: 0
+summary: 'A Chrome extension that puts deliberate boundaries around habitual website checking, with visit limits, active-time budgets and intentional overrides.'
+tags: '#ProductEngineering #ChromeExtension #Attention'
+hero_image: './visit-budget-banner.png'
+hero_image_alt: 'Visit Budget logo beside the message that today’s visit budget for BBC has been used'
+---
+
+Opening a familiar website can become an automatic action: a spare moment, a new tab, another check. **Visit Budget** puts a small decision back into that loop.
+
+The extension is available on the [Chrome Web Store](https://chromewebstore.google.com/detail/visit-budget/mdpmalceofmkoefkfmfcggkcjigapjpa). It gives a website one of three boundaries: a daily visit budget, an active-time budget or a permanent block.
+
+## Choosing the boundary
+
+A visit budget limits daily re-entries. Refreshing a page or navigating within the same configured site does not consume another visit. There is also a choice about whether returning from another tab counts as a re-entry.
+
+That distinction matters. Counting every page load would treat ordinary use of a website as repeated checking. Counting re-entries instead lets the boundary focus on the habit the user wants to change.
+
+An active-time budget addresses a different pattern: staying on a site longer than intended. It allows a daily budget from 15 minutes to four hours and counts only while the site's tab is selected in focused Chrome. A permanent block is the firmest option and has no override.
+
+## Designing the exception
+
+Sometimes access is necessary after a budget runs out. Visit Budget leaves an override available, with a deliberate sequence: wait 15 seconds, choose an access window of 5–60 minutes, and enter a fresh confirmation code.
+
+The waiting period creates a pause. The time window gives the exception an end. The confirmation code asks for another intentional action before access resumes.
+
+This is the product's central tradeoff. An immediate dismissal would make the boundary easy to ignore; removing every exception would make a temporary limit awkward when circumstances change. The override keeps an escape route while asking the user to make a conscious choice.
+
+## Keeping the scope local
+
+According to the store listing, Visit Budget works without an account, analytics, ads or telemetry, and browsing data stays on the device. Website access is requested when a rule is created for that site.
+
+The store's privacy disclosure lists web history as handled data. Local processing still involves browsing information; the relevant distinction is that the listing says this information does not leave the device.
+
+## A guardrail with honest limits
+
+Visit Budget can be removed, and another browser or profile remains available. It is a commitment aid rather than an unbreakable lock.
+
+That limitation fits its purpose. The goal is to interrupt automatic checking long enough for a person to decide what to do next. Visit counting, focused-tab timing and a deliberate override all serve that same small interaction: turning an impulse into a choice.
+
+[Try Visit Budget on the Chrome Web Store](https://chromewebstore.google.com/detail/visit-budget/mdpmalceofmkoefkfmfcggkcjigapjpa).

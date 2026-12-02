@@ -4,7 +4,7 @@ import { graphql } from 'gatsby'
 import { GatsbyImage, ImageDataLike, getImage } from 'gatsby-plugin-image'
 import { MDXRenderer } from 'gatsby-plugin-mdx'
 
-import { Box, Heading } from '@chakra-ui/react'
+import { Box, Heading, Link } from '@chakra-ui/react'
 import { chakra } from '@chakra-ui/react'
 
 import Seo from './Seo'
@@ -21,6 +21,8 @@ interface ArticleTemplateProps {
                 stack_list?: string
                 hero_image?: ImageDataLike & { publicURL?: string }
                 hero_image_alt?: string
+                hero_image_credit_text?: string
+                hero_image_credit_link?: string
             }
             body: string
         }
@@ -87,13 +89,32 @@ const ArticleTemplate = ({ data }: ArticleTemplateProps) => {
 
             <Box position="relative">
                 {image && (
-                    <Box float="left" mr={6} mb={4} maxW={['100%', '40%', '30%']} width="auto">
+                    <Box
+                        as="figure"
+                        float="left"
+                        mr={6}
+                        mb={4}
+                        maxW={['100%', '40%', '30%']}
+                        width="auto"
+                    >
                         <ChakraImage
                             image={image}
                             alt={frontmatter.hero_image_alt || 'Default alt text'}
                             borderRadius="0.5rem"
                             boxShadow="2xl"
                         />
+                        {frontmatter.hero_image_credit_text && (
+                            <Box as="figcaption" fontSize="xs" mt={2} color="whiteAlpha.700">
+                                Photo:{' '}
+                                {frontmatter.hero_image_credit_link ? (
+                                    <Link href={frontmatter.hero_image_credit_link} color="inherit">
+                                        {frontmatter.hero_image_credit_text}
+                                    </Link>
+                                ) : (
+                                    frontmatter.hero_image_credit_text
+                                )}
+                            </Box>
+                        )}
                     </Box>
                 )}
 
@@ -124,6 +145,8 @@ export const query = graphql`
                     }
                 }
                 hero_image_alt
+                hero_image_credit_text
+                hero_image_credit_link
             }
             body
         }
